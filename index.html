@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7eee7">
+<title>A World She Deserves 🌷</title>
+<style>
+:root{
+  --cream:#f7eee7;--paper:#fffaf4;--ink:#51443d;--muted:#907d72;
+  --rose:#bd8292;--pink:#efd2d6;--blue:#d9e5e8;--sage:#dce2d2;
+  --line:#e8d8ce;--shadow:0 12px 35px rgba(91,65,56,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea{font:inherit}
+.hero{max-width:1080px;margin:26px auto 18px;padding:24px 22px 10px;text-align:center}
+.kicker{font:700 .72rem/1.4 Arial,sans-serif;letter-spacing:.18em;color:var(--rose);text-transform:uppercase}
+h1{font-size:clamp(2.6rem,8vw,5.3rem);line-height:.98;margin:14px 0;color:#765b57;font-weight:500}
+.subtitle{max-width:620px;margin:14px auto;color:var(--muted);font-size:1.08rem;line-height:1.6;font-style:italic}
+.hero-photo{max-width:820px;height:250px;margin:26px auto 0;border:10px solid var(--paper);box-shadow:var(--shadow);background:linear-gradient(135deg,#e9d5d1,#d9e5e8 55%,#e5e4d5);position:relative;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo .placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#806e66;padding:18px}
+.hero-photo .placeholder strong{font-size:1.4rem;font-weight:500}
+.hero-photo .placeholder span{font: .78rem Arial,sans-serif;margin-top:8px}
+.wrap{max-width:1080px;margin:auto;padding:0 18px 60px}
+.intro{background:var(--paper);border:1px solid var(--line);padding:20px 22px;margin:20px auto 28px;max-width:820px;box-shadow:var(--shadow);transform:rotate(-.3deg);text-align:center}
+.intro p{margin:8px 0;line-height:1.65}
+.progress-wrap{max-width:820px;margin:0 auto 30px}
+.progress-label{display:flex;justify-content:space-between;gap:12px;font: .8rem Arial,sans-serif;color:var(--muted);margin-bottom:8px}
+.progress{height:9px;background:#eadbd3;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;width:0;background:var(--rose);transition:width .25s}
+.section-head{text-align:center;margin:35px 0 20px}
+.section-head h2{font-weight:500;font-size:2rem;margin:0 0 7px;color:#765b57}
+.section-head p{font: .88rem Arial,sans-serif;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);padding:13px;box-shadow:var(--shadow);position:relative}
+.card:nth-child(odd){transform:rotate(-.45deg)}.card:nth-child(even){transform:rotate(.45deg)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 2px 10px}
+.number{font:700 .7rem Arial,sans-serif;letter-spacing:.1em;color:var(--rose)}
+.done{display:flex;align-items:center;gap:6px;font: .76rem Arial,sans-serif;color:var(--muted)}
+.photo{height:210px;background:#eee5df;border:7px solid white;box-shadow:0 3px 12px #6c51421a;position:relative;overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .empty{text-align:center;color:#99877e;padding:12px;font: .8rem Arial,sans-serif}
+.photo .empty b{display:block;font:1.9rem Georgia;margin-bottom:5px;color:#bd8292}
+.card h3{font-size:1.55rem;font-weight:500;margin:14px 3px 5px;color:#765b57}
+.card .desc{margin:0 3px 13px;color:var(--muted);font-style:italic;line-height:1.45;font-size:.95rem;min-height:42px}
+.fields{display:grid;gap:9px}
+label{font:700 .68rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a17f7c}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:#fffdf9;padding:10px 11px;color:var(--ink);border-radius:3px;font: .9rem Arial,sans-serif;outline-color:var(--rose)}
+textarea{min-height:74px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid #d7b5bc;background:#f6e7e8;color:#78545e;padding:9px 12px;border-radius:3px;cursor:pointer;font: .78rem Arial,sans-serif}
+.btn:hover{filter:brightness(.97)}.btn.secondary{background:#f8f2ec;border-color:var(--line);color:var(--muted)}
+.custom{max-width:820px;margin:35px auto;background:#f2e7e0;border:1px dashed #cbaab0;padding:20px}
+.custom h3{font-size:1.55rem;font-weight:500;margin:0 0 7px;color:#765b57}
+.custom p{font: .85rem/1.5 Arial,sans-serif;color:var(--muted)}
+.custom-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.custom-form textarea{grid-column:1/-1}
+.custom-form button{justify-self:start}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto}
+.note{max-width:820px;margin:28px auto 0;padding:22px;background:var(--paper);border:1px solid var(--line);text-align:center;line-height:1.7}
+.note h2{font-size:1.8rem;font-weight:500;color:#765b57;margin:0 0 12px}
+.note p{margin:8px 0}
+footer{text-align:center;color:#a28f84;font: .7rem Arial,sans-serif;letter-spacing:.1em;padding:28px 10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{margin-top:10px;padding-top:20px}.hero-photo{height:190px}.photo{height:220px}.custom-form{grid-template-columns:1fr}.custom-form textarea{grid-column:auto}.intro{padding:17px}}
+@media print{body{background:white}.actions,.tools,.custom,.done input{display:none!important}.card{break-inside:avoid;box-shadow:none}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">A little book of firsts · made with love</div>
+  <h1>A World<br>She Deserves <span style="color:#bd8292">🌷</span></h1>
+  <p class="subtitle">For all the little things you never got to do, and all the beautiful things still waiting for you.</p>
+  <div class="hero-photo" id="coverPhoto">
+    <div class="placeholder"><strong>Our favorite picture goes here</strong><span>Tap “Add cover photo” below to make this space yours.</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p><strong>Dear you,</strong></p>
+    <p>This isn't a race to catch up on anything. It's a little collection of new experiences, gentle adventures, and moments we choose together.</p>
+    <p>We can say yes, no, or maybe another day. Your comfort comes first. There's no deadline — just a world waiting to be explored at your pace. ♡</p>
+  </section>
+
+  <div class="tools">
+    <label class="btn" for="coverInput">＋ Add cover photo</label>
+    <input id="coverInput" type="file" accept="image/*" hidden>
+    <button class="btn secondary" id="exportBtn">Save a backup</button>
+    <label class="btn secondary" for="importInput">Restore backup</label>
+    <input id="importInput" type="file" accept="application/json" hidden>
+    <button class="btn secondary" onclick="window.print()">Print scrapbook</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Our little adventures</span><strong id="progressText">0 of 8 memories made</strong></div>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+
+  <div class="section-head">
+    <h2>Little adventures, big memories</h2>
+    <p>Choose what feels right. Add your photo and write down the little details.</p>
+  </div>
+  <section class="grid" id="cards"></section>
+
+  <section class="custom">
+    <h3>＋ Add another little dream</h3>
+    <p>Make this book yours. Add an activity you've always wanted to share.</p>
+    <div class="custom-form">
+      <input id="newTitle" type="text" maxlength="60" placeholder="Adventure title (e.g. Visit a flower garden)">
+      <input id="newDate" type="text" maxlength="50" placeholder="Maybe a date or place">
+      <textarea id="newDesc" maxlength="220" placeholder="What would you like to do or remember?"></textarea>
+      <button class="btn" id="addCard">Add to our book ♡</button>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>A little reminder</h2>
+    <p>You don't have to be brave every day. You don't have to try everything. You can take your time, change your mind, and discover what makes you happy.</p>
+    <p><em>May the world feel a little bigger, kinder, and more yours with every new memory.</em></p>
+    <p style="color:#bd8292;font-size:1.2rem">With love, always ♡</p>
+  </section>
+</main>
+<footer>A WORLD SHE DESERVES · OUR LITTLE ADVENTURES</footer>
+
+<script>
+const starter = [
+ {id:"sunshine",title:"Hello, Sunshine",desc:"A slow morning outside. Fresh air, a little sunlight, and nowhere we need to rush.",date:"",memory:"",done:false,image:""},
+ {id:"play",title:"Play a Little",desc:"A playground visit, a swing, a silly game — play is for every age.",date:"",memory:"",done:false,image:""},
+ {id:"seaside",title:"A Day by the Sea",desc:"Sand between our toes, waves in the distance, and time to enjoy the view.",date:"",memory:"",done:false,image:""},
+ {id:"picnic",title:"A Little Picnic",desc:"Favorite snacks, a cozy spot, and a conversation with no hurry.",date:"",memory:"",done:false,image:""},
+ {id:"create",title:"Make Something Together",desc:"Painting, crafts, baking, or trying something new just for the joy of it.",date:"",memory:"",done:false,image:""},
+ {id:"newplace",title:"A New Corner of the World",desc:"A garden, museum, new neighborhood, or day trip — somewhere new, chosen together.",date:"",memory:"",done:false,image:""},
+ {id:"stargaze",title:"Under the Same Stars",desc:"Find a peaceful spot, bring a few snacks, and share your little dreams.",date:"",memory:"",done:false,image:""},
+ {id:"sweetday",title:"A Sweet Little Treat",desc:"Ice cream, a favorite dessert, or a spontaneous stop just because.",date:"",memory:"",done:false,image:""}
+];
+let cards = loadCards();
+let cover = localStorage.getItem("worldCover") || "";
+
+function loadCards(){
+ try { const saved=localStorage.getItem("worldCards"); return saved?JSON.parse(saved):starter; }
+ catch(e){ return starter; }
+}
+function save(){ localStorage.setItem("worldCards",JSON.stringify(cards)); updateProgress(); }
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const host=document.getElementById("cards");
+ host.innerHTML="";
+ cards.forEach((c,i)=>{
+  const article=document.createElement("article"); article.className="card";
+  article.innerHTML=`
+   <div class="card-top"><span class="number">${String(i+1).padStart(2,"0")} · OUR LIST</span>
+   <label class="done"><input type="checkbox" ${c.done?"checked":""} data-action="done" data-id="${c.id}"> We've done this</label></div>
+   <div class="photo">${c.image?`<img src="${c.image}" alt="Our memory">`:`<div class="empty"><b>＋</b>Your photo goes here<br><span>Choose a picture after your adventure</span></div>`}</div>
+   <div class="actions"><label class="btn" for="photo-${c.id}">＋ Add / change photo</label><input hidden type="file" accept="image/*" id="photo-${c.id}" data-action="photo" data-id="${c.id}">${c.image?`<button class="btn secondary" data-action="remove-photo" data-id="${c.id}">Remove photo</button>`:""}</div>
+   <h3 contenteditable="true" spellcheck="false" data-action="title" data-id="${c.id}">${escapeHtml(c.title)}</h3>
+   <p class="desc">${escapeHtml(c.desc)}</p>
+   <div class="fields">
+    <div><label for="date-${c.id}">Date & place</label><input id="date-${c.id}" type="text" data-action="date" data-id="${c.id}" value="${escapeHtml(c.date)}" placeholder="e.g. March 2027 · seaside"></div>
+    <div><label for="memory-${c.id}">A memory to keep</label><textarea id="memory-${c.id}" data-action="memory" data-id="${c.id}" placeholder="What made us smile? What do we want to remember?">${escapeHtml(c.memory)}</textarea></div>
+   </div>
+   ${c.custom?`<div class="actions"><button class="btn secondary" data-action="delete" data-id="${c.id}">Remove this dream</button></div>`:""}
+  `;
+  host.appendChild(article);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const n=cards.filter(c=>c.done).length;
+ document.getElementById("progressText").textContent=`${n} of ${cards.length} memories made`;
+ document.getElementById("progressBar").style.width=(cards.length?n/cards.length*100:0)+"%";
+}
+function fileToData(file,cb){
+ if(!file)return;
+ if(file.size>4*1024*1024){alert("Please choose a photo smaller than 4 MB so the scrapbook stays easy to save.");return;}
+ const reader=new FileReader(); reader.onload=()=>cb(reader.result); reader.readAsDataURL(file);
+}
+document.getElementById("cards").addEventListener("change",e=>{
+ const el=e.target, id=el.dataset.id, c=cards.find(x=>x.id===id); if(!c)return;
+ if(el.dataset.action==="done"){c.done=el.checked;save();return;}
+ if(el.dataset.action==="photo")fileToData(el.files[0],data=>{c.image=data;save();render();});
+ if(el.dataset.action==="date"||el.dataset.action==="memory"){c[el.dataset.action]=el.value;save();}
+});
+document.getElementById("cards").addEventListener("input",e=>{
+ const el=e.target;if(el.dataset.action==="date"||el.dataset.action==="memory"){const c=cards.find(x=>x.id===el.dataset.id);if(c){c[el.dataset.action]=el.value;save();}}
+});
+document.getElementById("cards").addEventListener("focusout",e=>{
+ const el=e.target;if(el.dataset.action==="title"){const c=cards.find(x=>x.id===el.dataset.id);if(c){c.title=el.textContent.trim()||"Our little adventure";save();}}
+});
+document.getElementById("cards").addEventListener("click",e=>{
+ const el=e.target.closest("[data-action]");if(!el)return;
+ const id=el.dataset.id,action=el.dataset.action,c=cards.find(x=>x.id===id);
+ if(action==="remove-photo"&&c){c.image="";save();render();}
+ if(action==="delete"){cards=cards.filter(x=>x.id!==id);save();render();}
+});
+document.getElementById("coverInput").addEventListener("change",e=>{
+ fileToData(e.target.files[0],data=>{cover=data;localStorage.setItem("worldCover",cover);renderCover();});
+});
+function renderCover(){
+ const box=document.getElementById("coverPhoto");
+ box.innerHTML=cover?`<img src="${cover}" alt="Our scrapbook cover photo">`:`<div class="placeholder"><strong>Our favorite picture goes here</strong><span>Tap “Add cover photo” below to make this space yours.</span></div>`;
+}
+document.getElementById("addCard").addEventListener("click",()=>{
+ const title=document.getElementById("newTitle").value.trim();
+ if(!title){alert("Add a title for your little dream first.");return;}
+ cards.push({id:"custom-"+Date.now(),title,desc:document.getElementById("newDesc").value.trim()||"A new little adventure, chosen together.",date:document.getElementById("newDate").value.trim(),memory:"",done:false,image:"",custom:true});
+ save();render();
+ ["newTitle","newDate","newDesc"].forEach(id=>document.getElementById(id).value="");
+});
+document.getElementById("exportBtn").addEventListener("click",()=>{
+ const backup={version:1,cards,cover};
+ const blob=new Blob([JSON.stringify(backup)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="our-little-adventures-backup.json";a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById("importInput").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{
+  try{const data=JSON.parse(reader.result);if(!Array.isArray(data.cards))throw Error();cards=data.cards;cover=data.cover||"";save();localStorage.setItem("worldCover",cover);render();renderCover();alert("Your scrapbook backup has been restored.");}
+  catch(err){alert("That backup file could not be read.");}
+ };reader.readAsText(file);
+});
+render();renderCover();
+</script>
+</body>
+</html>
